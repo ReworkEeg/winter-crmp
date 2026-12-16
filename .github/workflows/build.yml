@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 32-bit libs for Pawn compiler
+        run: sudo dpkg --add-architecture i386 && sudo apt-get update -qq && sudo apt-get install -y -qq libc6:i386
+
+      - name: Build gamemode
+        run: ./server/build-gamemode.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build launcher APK
+        working-directory: launcher
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Collect
+        run: |
+          mkdir out
+          cp server/gamemodes/winter.amx out/
+          cp launcher/app/build/outputs/apk/release/app-release.apk out/WinterLauncher.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winter-build
+          path: out/*
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

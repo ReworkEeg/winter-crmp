@@ -1,0 +1,10 @@
+server/.tools/
+server/gamemodes/*.amx
+server/crmp-server.*
+server/samp03svr
+server/scriptfiles/*.db
+launcher/.gradle/
+launcher/build/
+launcher/app/build/
+launcher/local.properties
+*.apk
