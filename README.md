@@ -11,7 +11,7 @@
 2. Нажми значок терминала **Cloud Shell** справа вверху.
 3. В Cloud Shell:
    ```bash
-   git clone https://github.com/<твой-ник>/winter-crmp.git
+   git clone https://github.com/ReworkEeg/winter-crmp.git
    cd winter-crmp
    gcloud config set project <ID_ПРОЕКТА>
    ```
