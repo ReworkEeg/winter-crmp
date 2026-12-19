@@ -23,10 +23,12 @@ if [ -z "$BIN" ]; then
   exit 1
 fi
 chmod +x "$BIN"
+chmod +x "$(dirname "$BIN")/samp-npc" 2>/dev/null || true
 SRV_DIR=$(dirname "$BIN")
 
 if [ "$SRV_DIR" != "$DIR" ]; then
-  cp -r "$DIR/gamemodes" "$DIR/scriptfiles" "$SRV_DIR/" 2>/dev/null || true
+  cp -r "$DIR/gamemodes" "$DIR/npcmodes" "$DIR/scriptfiles" "$SRV_DIR/" 2>/dev/null || true
+  chmod +x "$SRV_DIR/samp-npc" 2>/dev/null || true
 fi
 mkdir -p "$SRV_DIR/scriptfiles"
 

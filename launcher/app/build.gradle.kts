@@ -16,14 +16,14 @@ android {
         applicationId = "ru.winterrp.launcher"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
 
-        buildConfigField("String", "SERVER_HOST", quoted(prop("winter.serverHost", "127.0.0.1")))
-        buildConfigField("int", "SERVER_PORT", prop("winter.serverPort", "7777"))
         buildConfigField("String", "PROJECT_NAME", quoted(prop("winter.projectName", "Winter RP")))
+        buildConfigField("String", "SERVERS", quoted(prop("winter.servers", "Winter RP|127.0.0.1:7777")))
         buildConfigField("String", "CLIENT_PACKAGE", quoted(prop("winter.clientPackage")))
         buildConfigField("String", "CLIENT_DOWNLOAD_URL", quoted(prop("winter.clientDownloadUrl")))
+        buildConfigField("String", "SINGLE_PACKAGE", quoted(prop("winter.singlePackage", "com.rockstargames.gtasa")))
         buildConfigField("String", "SITE_URL", quoted(prop("winter.siteUrl")))
         buildConfigField("String", "TELEGRAM_URL", quoted(prop("winter.telegramUrl")))
         buildConfigField("String", "VK_URL", quoted(prop("winter.vkUrl")))

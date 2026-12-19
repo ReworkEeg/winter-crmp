@@ -55,8 +55,9 @@ if [ "$(ls -A "$STAGE/srv" | wc -l)" = "1" ] && [ -d "$STAGE/srv/$(ls "$STAGE/sr
 fi
 cp server/samp03svr "$STAGE/srv/" 2>/dev/null || true
 rm -rf "$STAGE/srv/gamemodes/"*.amx 2>/dev/null || true
-mkdir -p "$STAGE/srv/gamemodes" "$STAGE/srv/scriptfiles"
+mkdir -p "$STAGE/srv/gamemodes" "$STAGE/srv/npcmodes" "$STAGE/srv/scriptfiles"
 cp server/gamemodes/winter.amx "$STAGE/srv/gamemodes/"
+cp server/npcmodes/winter_npc.amx "$STAGE/srv/npcmodes/"
 cp server/server.cfg.example "$STAGE/srv/"
 tar czf /tmp/winter-server.tar.gz -C "$STAGE/srv" .
 rm -rf "$STAGE"

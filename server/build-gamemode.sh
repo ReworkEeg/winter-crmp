@@ -26,7 +26,17 @@ else
   INCLUDES+=("-i$TOOLS/samp-stdlib" "-i$TOOLS/pawn-stdlib")
 fi
 
-iconv -f UTF-8 -t CP1251 gamemodes/winter.pwn > "$TOOLS/winter.pwn"
-LD_LIBRARY_PATH="$TOOLS/pawnc/lib" "$TOOLS/pawnc/bin/pawncc" "$TOOLS/winter.pwn" \
-  "${INCLUDES[@]}" -d0 -O1 '-;+' '-(+' -ogamemodes/winter.amx
-echo ">> Готово: server/gamemodes/winter.amx"
+# Перекодируем все исходники (мод + модули + NPC-скрипт) в CP1251
+SRC="$TOOLS/src"
+rm -rf "$SRC"
+mkdir -p "$SRC"
+while IFS= read -r f; do
+  mkdir -p "$SRC/$(dirname "$f")"
+  iconv -f UTF-8 -t CP1251 "$f" > "$SRC/$f"
+done < <(find gamemodes npcmodes -type f \( -name '*.pwn' -o -name '*.inc' \))
+
+PAWNCC=(env LD_LIBRARY_PATH="$TOOLS/pawnc/lib" "$TOOLS/pawnc/bin/pawncc")
+mkdir -p npcmodes
+"${PAWNCC[@]}" "$SRC/gamemodes/winter.pwn" "-i$SRC/gamemodes" "${INCLUDES[@]}" -d0 -O1 '-;+' '-(+' -ogamemodes/winter.amx
+"${PAWNCC[@]}" "$SRC/npcmodes/winter_npc.pwn" "${INCLUDES[@]}" -d0 -O1 '-;+' '-(+' -onpcmodes/winter_npc.amx
+echo ">> Готово: server/gamemodes/winter.amx, server/npcmodes/winter_npc.amx"

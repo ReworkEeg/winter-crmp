@@ -8,3 +8,5 @@ launcher/build/
 launcher/app/build/
 launcher/local.properties
 *.apk
+server/npcmodes/*.amx
+dist/

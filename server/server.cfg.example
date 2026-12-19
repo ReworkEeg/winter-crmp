@@ -11,7 +11,7 @@ announce 0
 query 1
 weburl example.com
 language Russian
-maxnpc 0
+maxnpc 10
 onfoot_rate 40
 incar_rate 40
 weapon_rate 40

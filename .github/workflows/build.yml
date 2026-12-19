@@ -32,7 +32,7 @@ jobs:
       - name: Collect
         run: |
           mkdir out
-          cp server/gamemodes/winter.amx out/
+          cp server/gamemodes/winter.amx server/npcmodes/winter_npc.amx out/
           cp launcher/app/build/outputs/apk/release/app-release.apk out/WinterLauncher.apk
 
       - uses: actions/upload-artifact@v4
